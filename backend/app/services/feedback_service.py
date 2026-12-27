@@ -13,8 +13,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from app.config import get_data_dir
+
 FEEDBACK_RECIPIENT = "ratnadipchavan06@gmail.com"
-DATA_DIR = Path(__file__).resolve().parent.parent.parent / ".data"
+DATA_DIR = get_data_dir()
 FEEDBACK_FILE = DATA_DIR / "feedback.json"
 NOTIFICATIONS_FILE = DATA_DIR / "notifications.json"
 _LOCK = threading.Lock()

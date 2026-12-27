@@ -30,9 +30,10 @@ from app.schemas import (
     MachineCategoryInfo,
     MachineProfile,
 )
+from app.config import get_data_dir
 from app.services.agent_pipeline import _generate_with_retry, create_genai_client
 
-DATA_DIR = Path(__file__).resolve().parent.parent.parent / ".data"
+DATA_DIR = get_data_dir()
 SESSIONS_FILE = DATA_DIR / "identification_sessions.json"
 _STORE_LOCK = threading.Lock()
 _SESSION_STORE: dict[str, dict[str, Any]] = {}

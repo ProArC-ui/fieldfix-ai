@@ -23,6 +23,13 @@ _sanitize_ssl_env()
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 ROOT_DIR = BACKEND_DIR.parent
 
+
+def get_data_dir() -> Path:
+    """Returns writable data directory (uses /tmp on Vercel serverless)."""
+    if os.getenv("VERCEL"):
+        return Path("/tmp/fieldfix_data")
+    return BACKEND_DIR / ".data"
+
 # Load backend/.env first; fall back to root .env if present
 load_dotenv(BACKEND_DIR / ".env")
 load_dotenv(ROOT_DIR / ".env")

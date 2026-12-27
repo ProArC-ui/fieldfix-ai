@@ -14,6 +14,8 @@ from email.message import EmailMessage
 from pathlib import Path
 from typing import Any
 
+from app.config import get_data_dir
+
 ALL_PHASES: tuple[str, ...] = ("diagnosis", "research", "parts", "service")
 
 ROLE_PHASE_DEFAULTS: dict[str, list[str]] = {
@@ -23,7 +25,7 @@ ROLE_PHASE_DEFAULTS: dict[str, list[str]] = {
     "viewer": ["diagnosis"],
 }
 
-DATA_DIR = Path(__file__).resolve().parent.parent.parent / ".data"
+DATA_DIR = get_data_dir()
 USERS_FILE = DATA_DIR / "users.json"
 _LOCK = threading.Lock()
 
