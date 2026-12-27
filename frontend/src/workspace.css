@@ -105,11 +105,11 @@ button:focus-visible { outline:2px solid var(--orange); outline-offset:2px }
   .rail { width:min(330px,91vw); padding:22px }
 }
 @media(max-width:700px) {
-  .landing { padding:0 18px 22px }
-  .hero { min-height:0; height:auto; padding:26px 0 20px }
+  .landing { padding:0 16px 96px }
+  .hero { min-height:0; height:auto; padding:20px 0 16px }
   .hero-copy { width:100%; margin:0 }
-  .hero h2 { font-size:clamp(21px,5.5vw,31px); max-width:69%; text-wrap:balance }
-  .hero p { margin-top:18px; font-size:14px }
+  .hero h2 { font-size:clamp(22px,6.2vw,31px); width:100%; max-width:100%; text-wrap:balance }
+  .hero p { margin-top:12px; font-size:14px; width:100% }
   .engine { width:49%; top:16px; right:-5%; mask-image:linear-gradient(to right,transparent,#000 25%) }
   .scenarios { display:flex; overflow-x:auto; padding:3px 0 8px; scroll-snap-type:x mandatory }
   .scenarios button { flex:none; width:133px; min-height:102px; gap:9px; scroll-snap-align:start }
@@ -132,9 +132,9 @@ button:focus-visible { outline:2px solid var(--orange); outline-offset:2px }
   .rail .brand button { display:flex }
 }
 @media(max-width:700px) {
-  .hero h2 { width:62%; font-size:clamp(21px,5.6vw,31px); text-wrap:initial }
+  .hero h2 { width:100%; font-size:clamp(22px,6.2vw,31px); text-wrap:initial }
   .hero-copy { padding-top:0 }
-  .hero p { margin-top:31px }
+  .hero p { margin-top:12px }
   .engine { width:48%; height:auto; right:-6%; top:13px; mask-image:linear-gradient(to right,transparent,#000 28%) }
 }
 @media(min-width:460px) and (max-width:700px) {

@@ -85,7 +85,7 @@ export function HelpChatbot({ currentView, language = 'en' }: HelpChatbotProps) 
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-3 right-3 z-50 flex flex-col items-end sm:bottom-5 sm:right-5">
       {open && (
         <div className="ff-panel-anim ff-glass-card mb-3 flex h-[440px] w-[min(360px,92vw)] flex-col overflow-hidden rounded-3xl border border-amber-500/30 bg-[#141212]/95 shadow-[0_24px_60px_rgba(0,0,0,0.7)] backdrop-blur-xl">
           {/* Header */}

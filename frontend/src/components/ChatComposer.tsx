@@ -227,8 +227,8 @@ export function ChatComposer({
         />
 
         {/* Bottom Action Bar */}
-        <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5">
-          <div className="flex items-center gap-2 sm:gap-3">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
             <input
               ref={fileInputRef}
               type="file"
@@ -245,10 +245,11 @@ export function ChatComposer({
               type="button"
               disabled={isRunning}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#1C1C22] px-3 py-1.5 text-xs font-medium text-white transition hover:border-amber-500/45 hover:bg-[#23232A] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/[0.1] bg-[#1C1C22] px-2.5 py-1.5 text-xs font-medium text-white transition hover:border-amber-500/45 hover:bg-[#23232A] disabled:opacity-50 sm:px-3"
             >
-              <ImagePlus className="h-3.5 w-3.5 text-amber-400" />
-              {t.scanPhoto}
+              <ImagePlus className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+              <span className="sm:hidden">Photo</span>
+              <span className="hidden sm:inline">{t.scanPhoto}</span>
             </button>
 
             <div className="inline-flex items-center rounded-xl border border-white/[0.1] bg-[#1C1C22] p-0.5">
@@ -297,7 +298,7 @@ export function ChatComposer({
           </div>
 
           {/* Right Action Cluster: Icon-only Machine, City, Phases + Send Arrow */}
-          <div className="relative flex items-center gap-1.5">
+          <div className="relative ml-auto flex shrink-0 items-center gap-1.5">
             {/* Machine Type Icon Button */}
             <button
               type="button"

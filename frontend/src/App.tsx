@@ -641,8 +641,8 @@ export function App() {
         <div className="flare flare-top" />
         <div className="flare flare-bottom" />
         {/* Top Header Bar: Minimal breadcrumb + 4-step progress stepper */}
-        <header className="relative z-20 flex items-center justify-between border-b border-white/[0.07] bg-[#0A0A0C]/80 px-4 py-3 backdrop-blur-md sm:px-6">
-          <div className="flex min-w-0 items-center gap-2.5">
+        <header className="relative z-20 flex items-center justify-between gap-2 border-b border-white/[0.07] bg-[#0A0A0C]/80 px-3 py-2.5 backdrop-blur-md sm:px-6 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
@@ -662,12 +662,12 @@ export function App() {
             >
               {collapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
             </button>
-            <h1 className="truncate text-sm font-semibold tracking-tight text-white">
+            <h1 className="hidden truncate text-sm font-semibold tracking-tight text-white sm:block">
               {activeSession ? activeSession.title : t.newConsultation}
             </h1>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <div className="steps hidden items-center gap-1.5 xl:flex">
               {stages.map((s) => {
                 const cleanLabel = s.name.replace(/^\d+\.\s*/, '').replace(/ Agent$/, '')
