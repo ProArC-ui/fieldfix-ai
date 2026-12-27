@@ -1,4 +1,4 @@
-import { Bot, Loader2, MessageCircle, Mic, MicOff, Send, Sparkles, X } from 'lucide-react'
+import { Bot, Loader2, Mic, MicOff, Send, Sparkles, X } from 'lucide-react'
 import { type FormEvent, useRef, useState } from 'react'
 import { askAppAssistant } from '../api/client'
 import { useVoiceInput } from '../hooks/useVoiceInput'
@@ -189,14 +189,31 @@ export function HelpChatbot({ currentView, language = 'en' }: HelpChatbotProps) 
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-label="Toggle AI Help Assistant"
-        className="ff-card-3d flex h-12 w-12 items-center justify-center rounded-full border border-amber-400/50 bg-[#ff872e] text-[#160a02] shadow-[0_8px_28px_rgba(255,135,46,0.42)] transition hover:brightness-110"
-      >
-        {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
-      </button>
+      <div className="flex flex-col items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label="Toggle AI Help Assistant"
+          className="ff-card-3d ff-amber-btn relative flex items-center gap-2 rounded-2xl border border-amber-300/65 px-4 py-3 text-xs font-bold text-[#160a02] shadow-[0_0_30px_rgba(255,135,46,0.55),0_10px_28px_rgba(0,0,0,0.65)] ring-2 ring-amber-400/35 transition hover:scale-105 hover:brightness-110"
+        >
+          {open ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <>
+              <Bot className="h-5 w-5" />
+              <span>AI Guide</span>
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600 ring-2 ring-white/70" />
+            </>
+          )}
+        </button>
+
+        <div className="flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-[#141212]/95 px-2.5 py-0.5 text-[10px] font-semibold shadow-lg backdrop-blur-md">
+          <span className="rounded-full bg-[#ff872e] px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-[#160a02]">
+            BETA
+          </span>
+          <span className="text-[#d8d4d2]">v1.0.0</span>
+        </div>
+      </div>
     </div>
   )
 }

@@ -712,14 +712,6 @@ export function App() {
             </div>
 
             <FeedbackAndNotifications userName={authUser.name} userEmail={authUser.email} language={language} />
-
-            {/* Top-right BETA badge & v1.0.0 */}
-            <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-amber-500/35 bg-[#161414]/90 px-2.5 py-1 text-[11px] font-semibold">
-              <span className="rounded-full bg-[#ff872e] px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#160a02]">
-                BETA
-              </span>
-              <span className="text-[#d8d4d2]">v1.0.0</span>
-            </div>
           </div>
         </header>
 
