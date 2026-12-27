@@ -1,0 +1,153 @@
+#root { --orange:#ff872e; --edge:1px solid #ffe0c427; --glass:linear-gradient(150deg,#ffe2ca1c,#ffe5d007 56%,#ffdebc15); font-family:Inter,"Segoe UI",sans-serif }
+#root > div { height:100dvh }
+button:enabled { cursor:pointer }
+button:focus-visible { outline:2px solid var(--orange); outline-offset:2px }
+.rail {
+  width:clamp(264px,21.8vw,370px); padding:3.5vh 1.1vw 3vh 2.1vw;
+  background:radial-gradient(ellipse at 90% 90%,#61250520,transparent 36%),linear-gradient(215deg,#151313,#0c0b0b 48%,#100d0c);
+  border-right:1px solid #ffffff12; font-size:clamp(14px,1vw,17px); overflow:auto
+}
+.rail small,.catalog small { display:block; color:#bdb6b3; font-size:.85em; margin-top:.2em; font-weight:400 }
+.brand,.rail button,.connection,.recent { display:flex; align-items:center; text-align:left; gap:1em }
+.brand { padding-left:1em; margin-bottom:2.8vh }
+.brand strong { font-size:1.7em; letter-spacing:-.04em; font-weight:600 }
+.brand>svg,.rail .guide svg,.connection svg { color:var(--orange); flex-shrink:0; width:2.9em }
+.brand small { font-size:.91em }
+.rail button { transition:background .18s,color .18s; border-radius:1em }
+.rail button:hover,.recent[data-selected=true] { background-color:#ffffff09; color:var(--orange) }
+.rail button:disabled { opacity:.55 }
+.rail .new-chat,.rail .guide,.scenarios button,.workspace footer form,.catalog {
+  background:var(--glass),#ffffff06; border:var(--edge); border-top-color:#ffddbf5a;
+  box-shadow:inset 0 1px 0 #fff2df14,0 10px 28px #0005,0 2px 6px #0003
+}
+.new-chat { min-height:clamp(44px,6vh,58px); padding:0 1em; font-size:1.08em; font-weight:500 }
+.rail nav { padding:2vh 0 1.5vh; margin-left:.35em; border-bottom:1px solid #ffffff18 }
+.rail nav button { position:relative; width:100%; min-height:clamp(35px,4.75vh,48px); padding:0 .85em; gap:1.5em }
+.rail nav svg,.recent svg { width:1.24em; stroke-width:1.7; flex:none }
+.rail nav [aria-current] { color:var(--orange); font-weight:600; background:linear-gradient(100deg,#ff77161c,#ff771606) }
+.rail nav [aria-current]::before { content:""; position:absolute; left:-1.45em; width:4px; height:86%; border-radius:6px; background:var(--orange); box-shadow:0 0 15px #ff761d60 }
+.rail h2 { margin:1.65vh .7em .45vh; font-size:1.04em }
+.recents { flex:1; min-height:72px; overflow:auto; padding:0 .55em; margin-bottom:1.5vh }
+.recents>small { padding:.6em .15em }
+.recent { border-radius:12px; font-size:.92em; gap:.25em }
+.recent button:first-child { min-width:0; flex:1; padding:.45em; gap:1.3em }
+.recent button:last-child { padding:.55em; color:#bab4ae }
+.rail .guide { padding:1.5vh 1em; font-weight:500; background:radial-gradient(ellipse at top right,#ad522649,transparent 67%),var(--glass); gap:.6em }
+.rail .guide small { line-height:1.45 }
+.rail .guide svg { width:2.7em; filter:drop-shadow(0 0 8px #ff6a00a0) }
+.connection { padding:2.2vh .55em 0 }
+.connection svg { border-radius:50%; background:#ffffff12; padding:.68em; height:2.9em }
+.catalog { margin:auto; padding:24px; border-radius:22px; width:min(440px,92vw); max-height:80dvh; background-color:#171311; color:white }
+.catalog::backdrop { background:#000a; backdrop-filter:blur(6px) }
+.catalog>button { width:100%; padding:12px; text-align:left; border-top:var(--edge) }
+.catalog>button:hover { color:var(--orange) }
+.workspace { background:radial-gradient(ellipse at 92% 46%,#401b0d70,transparent 39%),radial-gradient(ellipse at 52% -18%,#c952002d,transparent 34%),#0c0a0a; container-type:inline-size }
+.flare { position:absolute; width:116%; aspect-ratio:1.35; pointer-events:none; border-radius:50%; background:linear-gradient(140deg,#0c0a0a 43%,#441e0c); box-shadow:0 0 3px #ff8028,0 0 36px #fc580060,0 0 90px #e8530040,inset 0 0 35px #ff620037; mask-image:linear-gradient(120deg,transparent 55%,black) }
+.flare-top { bottom:76%; right:52% }
+.flare-bottom { top:87%; right:82%; transform:scaleY(-1) }
+.workspace>header { flex:none; margin-inline:3.2%; padding:0; height:clamp(66px,10vh,96px); background:none; backdrop-filter:none }
+.workspace header h1 { font-size:clamp(15px,1.75cqw,23px); font-weight:500; letter-spacing:-.025em }
+.workspace header>div:first-child { gap:1.25cqw }
+.workspace>header>div:first-child button { border-radius:50%; padding:.78em; color:white; background:#ffffff04 }
+.workspace header button svg { width:19px; height:19px }
+.steps { gap:1.25cqw }
+.steps>div { font-size:clamp(12px,1.23cqw,17px); font-weight:400; color:#ddd7d4; padding:0; gap:.55em }
+.steps>div>span:first-child { width:2em; height:2em; font-size:1em; background:linear-gradient(145deg,#383331,#161516); color:white; font-weight:500 }
+.steps>div[data-active=true] { background:linear-gradient(110deg,#f1792aab,#42271d); padding-right:1em; box-shadow:inset 0 0 10px #ff89362b; border-color:#ffb58236; color:white }
+.steps>div[data-active=true]>span:first-child { background:var(--orange); width:2.6em; height:2.6em; color:#160a02 }
+.welcome main { padding:0; scroll-padding:24px }
+.landing { margin:auto; width:min(100%,1420px); padding:0 3.6% 4vh 4.9% }
+.hero { height:clamp(248px,min(36.4vh,27cqw),390px); position:relative; display:flex; align-items:center }
+.hero-copy { position:relative; width:54%; margin-top:1.5% }
+.hero h2 { font-size:clamp(30px,3.86cqw,56px); line-height:1.1; font-weight:650; letter-spacing:-.037em }
+.hero h2 span { color:var(--orange); font-size:1.065em }
+.hero p { margin-top:1.35cqw; font-size:clamp(14px,1.57cqw,22px); line-height:1.48; color:#c5bebb; width:92%; letter-spacing:-.018em }
+/* Only the engine illustration region of the supplied 1600 x 900 reference. */
+.engine { position:absolute; right:-4%; width:54%; aspect-ratio:615/321; max-height:100%;
+  background:url('/fieldfix-reference.jpeg') right center / 260.16% auto no-repeat;
+  background-position:100% 15.9%; mask-image:linear-gradient(to right,transparent,#000 14%); }
+.scenarios { display:grid; grid-template-columns:repeat(5,1fr); gap:2.25cqw }
+.scenarios button { display:flex; flex-direction:column; align-items:start; justify-content:center; gap:1.05cqw; text-align:left; font-size:clamp(13px,1.3cqw,19px); line-height:1.42;
+  padding:1.25cqw 2.05cqw; min-height:clamp(100px,min(14.7vh,11cqw),154px); border-radius:1.75cqw; transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .22s,box-shadow .22s,background-color .22s; background-color:#ffffff08 }
+.scenarios button:hover,.scenarios button[aria-pressed=true] { transform:translateY(-3px); border-color:#ff9c5ba8; background-color:#d863201c; box-shadow:inset 0 1px 0 #ffe4cc24,0 14px 30px #0006,0 0 18px #ff77151c }
+.scenarios button:active:not(:disabled) { transform:translateY(0) scale(.99) }
+.scenarios svg { color:var(--orange); width:2.1em; height:2.1em; filter:drop-shadow(0 0 9px #ff771530); transition:transform .22s ease,filter .22s ease }
+.scenarios button:hover svg { transform:scale(1.06); filter:drop-shadow(0 0 12px #ff771560) }
+.workspace footer { background:#100e0dfa; border:0 }
+.welcome footer { margin:3.8vh 3.25% 0 2.4%; background:none; padding:0; backdrop-filter:none }
+.welcome footer>div { max-width:none }
+.workspace footer form { background:radial-gradient(ellipse at 100% 110%,#ae501d45,transparent 29%),radial-gradient(ellipse at 0 93%,#bd561734,transparent 38%),var(--glass),#120f0ee6 }
+.welcome footer form { padding:1.7cqw 2.1cqw; border-radius:2.5cqw }
+.workspace form .grid>div,.workspace footer textarea,.workspace footer form button:not([type=submit]) { background:#ffffff09; border:var(--edge); border-radius:1em; color:white }
+.workspace footer form .grid button { background:transparent; border:0 }
+.workspace footer form .grid>div:focus-within,.workspace footer textarea:focus { border-color:#ff914682 }
+.workspace footer form .grid>div>svg { color:var(--orange); width:1.5em; height:1.5em }
+.workspace footer form .grid>div>input { min-width:0 }
+.workspace footer form [type=submit] { background:linear-gradient(130deg,#ff9e43,#ff741e); color:#1a0b01; box-shadow:0 0 18px #ff6a002f }
+.welcome form .grid { grid-template-columns: .84fr 1fr; margin-bottom:1.25cqw; gap:1.6cqw }
+.welcome form .grid>div,.welcome form button,.welcome form .border-t span { font-size:clamp(13px,1.3cqw,18px); gap:1em }
+.welcome form .grid>div,.welcome form .border-t button { min-height:clamp(40px,5.6vh,56px); padding:.4em 1.15em }
+.welcome form input::placeholder,.welcome textarea::placeholder { color:#c5bfbc }
+.welcome form textarea { display:block; padding:.7em 1em; height:clamp(72px,9.6vh,100px); font-size:clamp(15px,1.52cqw,21px); line-height:1.45 }
+.welcome form .border-t { border:none; padding:0; margin-top:1.25cqw }
+.welcome form .border-t span { color:#b7adaa; font-size:clamp(12px,1.14cqw,16px); margin-left:.65em }
+.welcome form button svg { width:1.35em; height:1.35em }
+.welcome form [type=submit] { width:3.65em; height:auto }
+@container (max-width:900px) {
+  .workspace header .steps>div:not([data-active=true]) span+span { display:none }
+  .hero { height:25cqw; min-height:200px }
+  .hero p { width:98% }
+  .scenarios button { padding:12px; border-radius:16px }
+  .scenarios { gap:10px }
+  .welcome footer { margin-inline:0 }
+}
+@media(max-width:1023px) {
+  .rail { width:min(330px,91vw); padding:22px }
+}
+@media(max-width:700px) {
+  .landing { padding:0 18px 22px }
+  .hero { min-height:0; height:auto; padding:26px 0 20px }
+  .hero-copy { width:100%; margin:0 }
+  .hero h2 { font-size:clamp(21px,5.5vw,31px); max-width:69%; text-wrap:balance }
+  .hero p { margin-top:18px; font-size:14px }
+  .engine { width:49%; top:16px; right:-5%; mask-image:linear-gradient(to right,transparent,#000 25%) }
+  .scenarios { display:flex; overflow-x:auto; padding:3px 0 8px; scroll-snap-type:x mandatory }
+  .scenarios button { flex:none; width:133px; min-height:102px; gap:9px; scroll-snap-align:start }
+  .welcome footer { margin-top:12px }
+  .welcome footer form { padding:14px; border-radius:22px }
+  .welcome form .grid { grid-template-columns:1fr; gap:9px; margin-bottom:9px }
+  .welcome form .border-t { margin-top:10px }
+  .welcome form .border-t span { display:none }
+  .workspace header>div:first-child { gap:10px }
+  .workspace header button { padding:8px }
+}
+.rail .brand button { display:none }
+.welcome main { overflow-x:hidden }
+.flare { mask-image:linear-gradient(120deg,transparent 58%,#000 93%); background:radial-gradient(ellipse at center,#0c0a0a 58%,#220f06 70%); box-shadow:0 0 4px #ff8028,0 0 46px #fc580088,0 0 90px #e8530040,inset 0 0 48px #ff62004f }
+.flare-top { right:48%; bottom:76%; mask-image:linear-gradient(108deg,transparent 64%,#000 100%) }
+.flare-bottom { top:88%; right:80%; mask-image:linear-gradient(105deg,transparent 63%,#000 100%) }
+.engine { background-size:260.16% 280.37%; width:auto; height:98%; max-width:54%; right:-3.9%; mask-image:linear-gradient(to right,transparent,#000 17%) }
+.hero h2 { font-weight:600; letter-spacing:-.025em }
+@media(max-width:1023px) {
+  .rail .brand button { display:flex }
+}
+@media(max-width:700px) {
+  .hero h2 { width:62%; font-size:clamp(21px,5.6vw,31px); text-wrap:initial }
+  .hero-copy { padding-top:0 }
+  .hero p { margin-top:31px }
+  .engine { width:48%; height:auto; right:-6%; top:13px; mask-image:linear-gradient(to right,transparent,#000 28%) }
+}
+@media(min-width:460px) and (max-width:700px) {
+  .hero { padding-top:32px }
+  .hero p { margin-top:36px }
+  .engine { width:43% }
+}
+@media(max-height:760px) and (min-width:1024px) {
+  .hero { min-height:190px; height:34vh }
+  .welcome footer { margin-top:2.6vh }
+  .welcome footer form { padding-block:1.5vh }
+  .welcome form .grid { margin-bottom:1.4vh }
+  .welcome form .border-t { margin-top:1.4vh }
+  .welcome form textarea { height:10vh; min-height:62px }
+}
+
