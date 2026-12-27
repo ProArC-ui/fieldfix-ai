@@ -1,9 +1,11 @@
 import {
   Camera,
+  Check,
   Cpu,
   Disc,
   Droplet,
   Globe,
+  Loader2,
   MapPin,
   Menu,
   PanelLeftClose,
@@ -669,26 +671,56 @@ export function App() {
             <div className="steps hidden items-center gap-1.5 xl:flex">
               {stages.map((s) => {
                 const cleanLabel = s.name.replace(/^\d+\.\s*/, '').replace(/ Agent$/, '')
-                const isActiveStep = s.step === activeStepNumber
+                const isSelected = selectedPhases.includes(s.id as PhaseId)
+                const isWorking = isRunning && progress?.stage_id !== 'complete' && s.step === activeStepNumber
+                const latestExecuted = activeSession?.turns.slice().reverse().find((turn) => turn.result)?.result?.executed_phases
+                const isDone =
+                  (isRunning && isSelected && (progress?.stage_id === 'complete' || s.step < activeStepNumber)) ||
+                  (!isRunning && Boolean(latestExecuted?.includes(s.id as PhaseId)))
                 return (
                   <div
-                    key={s.id} data-active={isActiveStep}
+                    key={s.id}
+                    data-active={isWorking}
+                    title={
+                      isWorking
+                        ? `${cleanLabel} Agent is currently working...`
+                        : isDone
+                          ? `${cleanLabel} Agent completed`
+                          : isSelected
+                            ? `${cleanLabel} Agent ready`
+                            : `${cleanLabel} Agent skipped`
+                    }
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all ${
-                      isActiveStep
-                        ? 'border border-amber-400/55 bg-gradient-to-r from-amber-500/25 via-amber-500/15 to-orange-500/15 text-amber-100 shadow-[0_0_18px_rgba(245,158,11,0.28)]'
-                        : 'border border-transparent text-[#9CA3AF]'
+                      isWorking
+                        ? 'border border-amber-400/65 bg-gradient-to-r from-amber-500/30 via-amber-500/20 to-orange-500/15 text-amber-100 shadow-[0_0_20px_rgba(245,158,11,0.35)]'
+                        : isDone
+                          ? 'border border-emerald-500/35 bg-emerald-500/10 text-emerald-200'
+                          : isSelected
+                            ? 'border border-transparent text-[#9CA3AF]'
+                            : 'border border-transparent text-[#6B7280] opacity-45'
                     }`}
                   >
                     <span
                       className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold ${
-                        isActiveStep
+                        isWorking
                           ? 'bg-gradient-to-br from-amber-300 to-orange-500 text-[#0A0A0C]'
-                          : 'bg-white/[0.08] text-[#9CA3AF]'
+                          : isDone
+                            ? 'bg-emerald-500/25 text-emerald-300'
+                            : 'bg-white/[0.08] text-[#9CA3AF]'
                       }`}
                     >
-                      {s.step}
+                      {isWorking ? (
+                        <Loader2 className="h-2.5 w-2.5 animate-spin" />
+                      ) : isDone ? (
+                        <Check className="h-2.5 w-2.5" />
+                      ) : (
+                        s.step
+                      )}
                     </span>
                     <span>{cleanLabel}</span>
+                    {isWorking && (
+                      <span className="ml-0.5 h-1.5 w-1.5 animate-pulse rounded-full bg-amber-300" />
+                    )}
                   </div>
                 )
               })}
