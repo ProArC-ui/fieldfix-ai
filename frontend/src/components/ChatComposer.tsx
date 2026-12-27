@@ -227,8 +227,8 @@ export function ChatComposer({
         />
 
         {/* Bottom Action Bar */}
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+        <div className="mt-2.5 flex flex-nowrap items-center justify-between gap-1.5 border-t border-white/[0.08] pt-2.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2.5">
             <input
               ref={fileInputRef}
               type="file"
@@ -245,21 +245,22 @@ export function ChatComposer({
               type="button"
               disabled={isRunning}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/[0.1] bg-[#1C1C22] px-2.5 py-1.5 text-xs font-medium text-white transition hover:border-amber-500/45 hover:bg-[#23232A] disabled:opacity-50 sm:px-3"
+              title={t.scanPhoto}
+              aria-label={t.scanPhoto}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.1] bg-[#1C1C22] !p-0 text-xs font-medium text-white transition hover:border-amber-500/45 hover:bg-[#23232A] disabled:opacity-50 sm:h-auto sm:w-auto sm:rounded-xl sm:!px-3 sm:!py-1.5"
             >
-              <ImagePlus className="h-3.5 w-3.5 shrink-0 text-amber-400" />
-              <span className="sm:hidden">Photo</span>
+              <ImagePlus className="h-4 w-4 shrink-0 text-amber-400 sm:h-3.5 sm:w-3.5" />
               <span className="hidden sm:inline">{t.scanPhoto}</span>
             </button>
 
-            <div className="inline-flex items-center rounded-xl border border-white/[0.1] bg-[#1C1C22] p-0.5">
+            <div className="inline-flex items-center rounded-full border border-white/[0.1] bg-[#1C1C22] p-0.5 sm:rounded-xl">
               <button
                 type="button"
                 disabled={isRunning}
                 onClick={voice.toggle}
                 title={voice.isListening ? 'Stop voice dictation' : 'Dictate prompt by voice'}
                 aria-label={voice.isListening ? 'Stop voice input' : 'Voice input'}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 ${
+                className={`inline-flex h-8 w-8 items-center justify-center gap-1.5 rounded-full !p-0 text-xs font-medium transition disabled:opacity-50 sm:h-auto sm:w-auto sm:rounded-lg sm:!px-2.5 sm:!py-1 ${
                   voice.isListening
                     ? 'bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/50'
                     : 'text-white hover:bg-[#23232A] hover:text-amber-300'
@@ -267,13 +268,13 @@ export function ChatComposer({
               >
                 {voice.isListening ? (
                   <>
-                    <MicOff className="h-3.5 w-3.5 animate-pulse text-rose-400" />
-                    {t.stop}
+                    <MicOff className="h-4 w-4 animate-pulse text-rose-400 sm:h-3.5 sm:w-3.5" />
+                    <span className="hidden sm:inline">{t.stop}</span>
                   </>
                 ) : (
                   <>
-                    <Mic className="h-3.5 w-3.5 text-amber-400" />
-                    {t.voice}
+                    <Mic className="h-4 w-4 text-amber-400 sm:h-3.5 sm:w-3.5" />
+                    <span className="hidden sm:inline">{t.voice}</span>
                   </>
                 )}
               </button>
@@ -282,7 +283,7 @@ export function ChatComposer({
                 disabled={isRunning || voice.isListening}
                 value={voiceLang}
                 onChange={(e) => setVoiceLang(e.target.value)}
-                className="bg-transparent pr-1.5 text-[11px] font-medium text-[#9CA3AF] focus:outline-none disabled:opacity-50"
+                className="hidden bg-transparent pr-1.5 text-[11px] font-medium text-[#9CA3AF] focus:outline-none disabled:opacity-50 sm:inline-block"
               >
                 <option value="en-US" className="bg-[#16161A] text-white">EN</option>
                 <option value="hi-IN" className="bg-[#16161A] text-white">HI</option>
@@ -306,7 +307,7 @@ export function ChatComposer({
               onClick={() => setOpenMenu((prev) => (prev === 'machine' ? null : 'machine'))}
               title={machineType ? `Machine: ${machineType}` : 'Select machine type'}
               aria-label="Choose machine type"
-              className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border !p-0 transition disabled:opacity-50 ${
+              className={`relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border !p-0 transition disabled:opacity-50 sm:h-10 sm:w-10 ${
                 openMenu === 'machine' || machineType.trim()
                   ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
                   : 'border-white/[0.1] bg-[#1C1C22] text-[#d8d4d2] hover:border-amber-500/40 hover:text-amber-300'
@@ -325,7 +326,7 @@ export function ChatComposer({
               onClick={() => setOpenMenu((prev) => (prev === 'city' ? null : 'city'))}
               title={city ? `Location: ${city}` : 'Select city or GPS'}
               aria-label="Choose city or GPS"
-              className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border !p-0 transition disabled:opacity-50 ${
+              className={`relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border !p-0 transition disabled:opacity-50 sm:h-10 sm:w-10 ${
                 openMenu === 'city' || city.trim()
                   ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
                   : 'border-white/[0.1] bg-[#1C1C22] text-[#d8d4d2] hover:border-amber-500/40 hover:text-amber-300'
@@ -345,7 +346,7 @@ export function ChatComposer({
                 onClick={() => setOpenMenu((prev) => (prev === 'phases' ? null : 'phases'))}
                 title={`Phases (${selectedPhases.length}/4)`}
                 aria-label="Open phase selector"
-                className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border !p-0 transition disabled:opacity-50 ${
+                className={`relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border !p-0 transition disabled:opacity-50 sm:h-10 sm:w-10 ${
                   openMenu === 'phases'
                     ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
                     : 'border-white/[0.1] bg-[#1C1C22] text-[#d8d4d2] hover:border-amber-500/40 hover:text-amber-300'
@@ -362,7 +363,7 @@ export function ChatComposer({
             <button
               type="submit"
               disabled={isRunning}
-              className="ff-amber-btn inline-flex h-9 w-9 items-center justify-center rounded-xl transition disabled:cursor-not-allowed disabled:opacity-50"
+              className="ff-amber-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl !p-0 transition disabled:cursor-not-allowed disabled:opacity-50 sm:h-10 sm:w-10"
               aria-label={chatting ? 'Send reply' : 'Run diagnosis'}
               title={chatting ? 'Send reply' : 'Run 4-Agent Repair Pipeline'}
             >
